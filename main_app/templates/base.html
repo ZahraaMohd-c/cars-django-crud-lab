@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+       {% if user.is_authenticated%}
+         <a href="{% url 'owner_create'%}">Add Owner</a> |
+         <a href="{%  url 'car_create'%}">Add Car</a> |
+
+         <form action="/auth/logout/" method="post">
+         {% csrf_token %}
+         <button>Logout</button>
+         </form>
+        {% endif%}
+  
+        <a href="{% url 'owner_list'%}">Owners</a> |
+        <a href="{%  url 'car_list'%}">Cars</a> |
+
+    </nav>
+    {% block body %}
+    {% endblock  %}
+    
+    
+</body>
+</html>

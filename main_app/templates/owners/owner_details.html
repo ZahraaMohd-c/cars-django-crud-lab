@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <h1>{{owner.name}} </h1>
+    <p>Age: {{ owner.age}} </p>
+    <a href="{% url 'owner_update' owner.id%}">update</a>
+    <br>
+    <form method='post' action="{% url 'owner_delete' owner.id %}">
+    {% csrf_token %}
+    <button>Delete</button>
+  </form>
+
+{% endblock  %}

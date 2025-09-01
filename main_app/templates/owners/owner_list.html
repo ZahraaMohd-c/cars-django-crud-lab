@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <h1>All Owners</h1>
+    {% if owners%}
+
+    <ul>
+        {% for owner in owners%}
+        <li>
+           <a href="{% url 'owner_details' owner.id %}">{{ owner.name}} </a> 
+
+        </li>
+    
+        {% endfor %}
+
+    </ul>
+    {% else%}
+    <p>No owners yet</p>
+
+    {% endif%}
+{% endblock  %}
